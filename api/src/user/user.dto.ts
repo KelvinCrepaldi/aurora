@@ -27,9 +27,14 @@ export class UserResponse {
 
   @ApiProperty()
   email: string;
+}
 
-  @ApiProperty({ description: "Hash da senha" })
-  password: string;
+export function toUserResponse(user: {
+  id: number;
+  name: string;
+  email: string;
+}): UserResponse {
+  return { id: user.id, name: user.name, email: user.email };
 }
 
 export class UpdateUserDto {

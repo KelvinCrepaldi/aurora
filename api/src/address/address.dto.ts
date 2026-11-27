@@ -239,3 +239,47 @@ export class AddressResponse {
   @ApiProperty()
   updatedAt: Date;
 }
+
+type AddressRecord = {
+  id: number;
+  userId: number;
+  label: string;
+  recipient: string | null;
+  street: string;
+  number: string;
+  complement: string | null;
+  neighborhood: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  country: string;
+  reference: string | null;
+  isPrimary: boolean;
+  latitude: number | null;
+  longitude: number | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export function toAddressResponse(address: AddressRecord): AddressResponse {
+  return {
+    id: address.id,
+    userId: address.userId,
+    label: address.label,
+    recipient: address.recipient,
+    street: address.street,
+    number: address.number,
+    complement: address.complement,
+    neighborhood: address.neighborhood,
+    city: address.city,
+    state: address.state,
+    postalCode: address.postalCode,
+    country: address.country,
+    reference: address.reference,
+    isPrimary: address.isPrimary,
+    latitude: address.latitude,
+    longitude: address.longitude,
+    createdAt: address.createdAt,
+    updatedAt: address.updatedAt,
+  };
+}

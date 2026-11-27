@@ -1,8 +1,7 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from "@nestjs/common";
 import { Public } from "@nestjs/authentication";
 import { ApiConflictResponse, ApiCreatedResponse, ApiNotFoundResponse, ApiOkResponse, ApiParam, ApiTags } from "@nestjs/swagger";
-import { Profile } from "../generated/prisma/client";
-import { CreateProfileDto, ProfileResponse, UpdateProfileDto } from "./profile.dto";
+import { CreateProfileDto, ProfileResponse, toProfileResponse, UpdateProfileDto } from "./profile.dto";
 import { ProfileService } from "./profile.service";
 
 @ApiTags("profile")
@@ -15,8 +14,8 @@ export class ProfileController {
   @ApiParam({ name: "userId", type: Number })
   @ApiOkResponse({ type: ProfileResponse })
   @ApiNotFoundResponse({ description: "Usuário ou perfil não encontrado" })
-  getProfile(@Param("userId", ParseIntPipe) userId: number): Promise<Profile> {
-    return this.profileService.getProfile(userId);
+  async getProfile(@Param("userId", ParseIntPipe) userId: number): Promise<ProfileResponse> {
+    return toProfileResponse(await this.profileService.getProfile(userId));
   }
 
   @Post()
@@ -24,11 +23,11 @@ export class ProfileController {
   @ApiCreatedResponse({ type: ProfileResponse })
   @ApiNotFoundResponse({ description: "Usuário não encontrado" })
   @ApiConflictResponse({ description: "Perfil já cadastrado para este usuário" })
-  createProfile(
+  async createProfile(
     @Param("userId", ParseIntPipe) userId: number,
     @Body() body: CreateProfileDto,
-  ): Promise<Profile> {
-    return this.profileService.createProfile(userId, body);
+  ): Promise<ProfileResponse> {
+    return toProfileResponse(await this.profileService.createProfile(userId, body));
   }
 
   @Patch()
@@ -36,11 +35,11 @@ export class ProfileController {
   @ApiOkResponse({ type: ProfileResponse })
   @ApiNotFoundResponse({ description: "Perfil não encontrado" })
   @ApiConflictResponse({ description: "Documento já cadastrado" })
-  updateProfile(
+  async updateProfile(
     @Param("userId", ParseIntPipe) userId: number,
     @Body() body: UpdateProfileDto,
-  ): Promise<Profile> {
-    return this.profileService.updateProfile(userId, body);
+  ): Promise<ProfileResponse> {
+    return toProfileResponse(await this.profileService.updateProfile(userId, body));
   }
 
   @Delete()

@@ -1,6 +1,6 @@
 # Spec 01 — Harness e respostas sem senha
 
-Status: pending
+Status: done
 
 ## Objetivo
 
@@ -16,12 +16,12 @@ Nenhuma. Ler [`../00-produto.md`](../00-produto.md) e [`../modelo.md`](../modelo
 
 ## Tarefas
 
-- [ ] Criar `api/src/app.configure.ts` com `configureApp(app)` e mover para lá o `enableShutdownHooks` e o `ValidationPipe` (`whitelist`, `forbidNonWhitelisted`) que hoje estão só em [`api/src/main.ts`](../../../api/src/main.ts). `main.ts` chama `configureApp`.
-- [ ] Criar `api/test/create-test-app.ts`: um SQLite novo por arquivo de teste, `DATABASE_URL` definido antes do import dinâmico de `AppModule`, `prisma db push`, `configureApp`, `app.init()`, e `close` que encerra o app e apaga o arquivo.
-- [ ] Trocar [`api/test/app.e2e-spec.ts`](../../../api/test/app.e2e-spec.ts) para usar esse helper.
-- [ ] `UserResponse` em [`api/src/user/user.dto.ts`](../../../api/src/user/user.dto.ts) fica com `id`, `name`, `email`. Os handlers devolvem o objeto mapeado, não o registro do Prisma. Perfil e endereço também saem pelas classes de resposta, sem `password` nem `passwordHash`.
-- [ ] Erros de validação usam `errorCode: "validation_failed"`.
-- [ ] Em `api/jest.config.ts`, `coverageThreshold` global de 95 em statements, branches, functions e lines. `collectCoverageFrom` cobre `src/**/*.ts` e ignora `src/generated/**`.
+- [x] Criar `api/src/app.configure.ts` com `configureApp(app)` e mover para lá o `enableShutdownHooks` e o `ValidationPipe` (`whitelist`, `forbidNonWhitelisted`) que hoje estão só em [`api/src/main.ts`](../../../api/src/main.ts). `main.ts` chama `configureApp`.
+- [x] Criar `api/test/create-test-app.ts`: um SQLite novo por arquivo de teste, `DATABASE_URL` definido antes do import dinâmico de `AppModule`, `prisma db push`, `configureApp`, `app.init()`, e `close` que encerra o app e apaga o arquivo.
+- [x] Trocar [`api/test/app.e2e-spec.ts`](../../../api/test/app.e2e-spec.ts) para usar esse helper.
+- [x] `UserResponse` em [`api/src/user/user.dto.ts`](../../../api/src/user/user.dto.ts) fica com `id`, `name`, `email`. Os handlers devolvem o objeto mapeado, não o registro do Prisma. Perfil e endereço também saem pelas classes de resposta, sem `password` nem `passwordHash`.
+- [x] Erros de validação usam `errorCode: "validation_failed"`.
+- [x] Em `api/jest.config.ts`, `coverageThreshold` global de 95 em statements, branches, functions e lines. `collectCoverageFrom` cobre `src/**/*.ts` e ignora `src/generated/**`.
 
 ## Testes
 

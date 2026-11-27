@@ -201,3 +201,43 @@ export class ProfileResponse {
   @ApiProperty()
   updatedAt: Date;
 }
+
+type ProfileRecord = {
+  id: number;
+  userId: number;
+  displayName: string;
+  bio: string | null;
+  birthDate: Date | null;
+  gender: string | null;
+  phone: string | null;
+  document: string | null;
+  avatarUrl: string | null;
+  jobTitle: string | null;
+  company: string | null;
+  website: string | null;
+  locale: string | null;
+  timezone: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export function toProfileResponse(profile: ProfileRecord): ProfileResponse {
+  return {
+    id: profile.id,
+    userId: profile.userId,
+    displayName: profile.displayName,
+    bio: profile.bio,
+    birthDate: profile.birthDate,
+    gender: profile.gender,
+    phone: profile.phone,
+    document: profile.document,
+    avatarUrl: profile.avatarUrl,
+    jobTitle: profile.jobTitle,
+    company: profile.company,
+    website: profile.website,
+    locale: profile.locale,
+    timezone: profile.timezone,
+    createdAt: profile.createdAt,
+    updatedAt: profile.updatedAt,
+  };
+}

@@ -1,8 +1,7 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from "@nestjs/common";
 import { Public } from "@nestjs/authentication";
 import { ApiConflictResponse, ApiCreatedResponse, ApiNotFoundResponse, ApiOkResponse, ApiParam, ApiTags } from "@nestjs/swagger";
-import { User } from "../generated/prisma/client";
-import { CreateUserDto, UpdateUserDto, UserResponse } from "./user.dto";
+import { CreateUserDto, toUserResponse, UpdateUserDto, UserResponse } from "./user.dto";
 import { UserService } from "./user.service";
 
 @ApiTags("user")
@@ -13,33 +12,36 @@ export class UserController {
 
   @Get()
   @ApiOkResponse({ type: UserResponse, isArray: true })
-  getUsers(): Promise<User[]> {
-    return this.userService.getUsers();
+  async getUsers(): Promise<UserResponse[]> {
+    const users = await this.userService.getUsers();
+    return users.map(toUserResponse);
   }
 
   @Get(":id")
   @ApiParam({ name: "id", type: Number })
   @ApiOkResponse({ type: UserResponse })
-  getUserById(@Param("id", ParseIntPipe) id: number): Promise<User | null> {
-    return this.userService.getUserById(id);
+  async getUserById(@Param("id", ParseIntPipe) id: number): Promise<UserResponse | null> {
+    const user = await this.userService.getUserById(id);
+    return user ? toUserResponse(user) : null;
   }
 
   @Post()
   @ApiCreatedResponse({ type: UserResponse })
   @ApiConflictResponse({ description: "E-mail já cadastrado" })
-  createUser(@Body() user: CreateUserDto): Promise<User> {
-    return this.userService.createUser(user);
+  async createUser(@Body() user: CreateUserDto): Promise<UserResponse> {
+    return toUserResponse(await this.userService.createUser(user));
   }
 
   @Patch(":id")
   @ApiParam({ name: "id", type: Number })
   @ApiOkResponse({ type: UserResponse })
   @ApiConflictResponse({ description: "E-mail já cadastrado" })
-  updateUser(
+  async updateUser(
     @Param("id", ParseIntPipe) id: number,
     @Body() body: UpdateUserDto,
-  ): Promise<User | null> {
-    return this.userService.updateUser(id, body);
+  ): Promise<UserResponse | null> {
+    const user = await this.userService.updateUser(id, body);
+    return user ? toUserResponse(user) : null;
   }
 
   @Delete(":id")
